@@ -1,0 +1,11 @@
+C:\Johndy_Folders\Projects\analyzer\backend\src\main\java\com\stock\analyzer\config\DatabaseConfig.java
+C:\Johndy_Folders\Projects\analyzer\backend\src\main\java\com\stock\analyzer\controller\CompanyController.java
+C:\Johndy_Folders\Projects\analyzer\backend\src\main\java\com\stock\analyzer\entity\Company.java
+C:\Johndy_Folders\Projects\analyzer\backend\src\main\java\com\stock\analyzer\repository\CompanyRepository.java
+C:\Johndy_Folders\Projects\analyzer\backend\src\main\java\com\stock\analyzer\dto\CompanyDTO.java
+C:\Johndy_Folders\Projects\analyzer\backend\src\main\java\com\stock\analyzer\service\NSEIndexToCSV.java
+C:\Johndy_Folders\Projects\analyzer\backend\src\main\java\com\stock\analyzer\config\CORSFilter.java
+C:\Johndy_Folders\Projects\analyzer\backend\src\main\java\com\stock\analyzer\RestApplication.java
+C:\Johndy_Folders\Projects\analyzer\backend\src\main\java\com\stock\analyzer\entity\CompanyData.java
+C:\Johndy_Folders\Projects\analyzer\backend\src\main\java\com\stock\analyzer\service\CompanyService.java
+C:\Johndy_Folders\Projects\analyzer\backend\src\main\java\com\stock\analyzer\AnalyzerApplication.java
