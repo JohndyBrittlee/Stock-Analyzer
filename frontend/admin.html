@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unified Market Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #E4E3E2, #FFFFFF);
+      color: #1E1E1E;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      text-align: center;
+      padding: 20px;
+      font-size: 2em;
+      font-weight: bold;
+      color: #FFFFFF;
+      background: linear-gradient(to right, #4B79A1, #283E51);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    /* ========== Dashboard View ========== */
+    .dashboard-container {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      align-items: center;
+      margin-top: 70px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .box {
+      width: 280px;
+      height: 180px;
+      background: #F7F7F6;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      background: #ECECEC;
+    }
+
+    .box h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.3em;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+      padding-bottom: 5px;
+      width: 80%;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 15px;
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    /* ========== Companies Page ========== */
+    .companies-container {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 95%;
+      margin-top: 40px;
+      gap: 25px;
+    }
+
+    .companies-box, .company-data-box {
+      width: 100%;
+      max-width: 1200px;
+      background: #FFFFFF;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      padding: 20px;
+      transition: 0.3s;
+      overflow-x: auto;
+    }
+
+    .companies-box:hover, .company-data-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      border-bottom: 2px solid #E4E3E2;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      padding: 10px 0;
+      cursor: pointer;
+      text-align: center;
+      border-bottom: 1px solid #E4E3E2;
+      transition: background 0.3s;
+    }
+
+    li:hover {
+      background: #F0F0F0;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9em;
+    }
+
+    th, td {
+      border: 1px solid #E4E3E2;
+      padding: 6px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #4B79A1;
+      color: #FFF;
+    }
+
+    #back-btn {
+      background-color: #4B79A1;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95em;
+      align-self: flex-start;
+      transition: background 0.3s;
+    }
+
+    #back-btn:hover {
+      background-color: #385d7a;
+    }
+  </style>
+</head>
+
+<body>
+  <header>Market Dashboard</header>
+
+  <!-- DASHBOARD VIEW -->
+  <div class="dashboard-container" id="dashboard-view">
+    <div class="box" id="companies-box">
+      <h2>Companies</h2>
+      <p>Tap to view list of companies</p>
+    </div>
+    <div class="box">
+      <h2>Indexes</h2>
+      <p>Nifty 50, Sensex updates...</p>
+    </div>
+    <div class="box">
+      <h2>Market News</h2>
+      <p>Sensex opens higher today...</p>
+    </div>
+  </div>
+
+  <!-- COMPANIES VIEW -->
+  <div class="companies-container" id="companies-view">
+    <button id="back-btn">← Back</button>
+
+    <div class="companies-box" id="companies-list-box">
+      <h2>Companies</h2>
+      <ul id="company-list">
+        <li>Loading companies...</li>
+      </ul>
+    </div>
+
+    <div class="company-data-box" id="company-data-box" style="display:none;">
+      <h2 id="company-name">Company Data</h2>
+      <table id="company-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Series</th>
+            <th>Open</th>
+            <th>High</th>
+            <th>Low</th>
+            <th>Prev Close</th>
+            <th>LTP</th>
+            <th>Close</th>
+            <th>VWAP</th>
+            <th>52W High</th>
+            <th>52W Low</th>
+            <th>Volume</th>
+            <th>Value</th>
+            <th>No of Trades</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="14">Select a company to load data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>© 2025 Market Dashboard</footer>
+
+  <script>
+    // Go to Companies Page
+    document.getElementById('companies-box').addEventListener('click', () => {
+      document.getElementById('dashboard-view').style.display = 'none';
+      document.getElementById('companies-view').style.display = 'flex';
+      fetchCompanies();
+    });
+
+    // Back Button
+    document.getElementById('back-btn').addEventListener('click', () => {
+      const dataBox = document.getElementById('company-data-box');
+      if (dataBox.style.display === 'block') {
+        dataBox.style.display = 'none';
+        document.getElementById('companies-list-box').style.display = 'block';
+      } else {
+        document.getElementById('companies-view').style.display = 'none';
+        document.getElementById('dashboard-view').style.display = 'flex';
+      }
+    });
+
+    // Fetch Companies
+    async function fetchCompanies() {
+      try {
+        const response = await fetch('http://localhost:8080/api/companies');
+        if (!response.ok) throw new Error('Failed to fetch companies');
+        const companies = await response.json();
+        const list = document.getElementById('company-list');
+        list.innerHTML = '';
+
+        if (companies.length === 0) {
+          list.innerHTML = '<li>No companies found</li>';
+        } else {
+          companies.forEach(company => {
+            const li = document.createElement('li');
+            li.textContent = company.companyName || company.name || 'Unnamed Company';
+            li.addEventListener('click', () => fetchCompanyData(company.companyName));
+            list.appendChild(li);
+          });
+        }
+      } catch (error) {
+        console.error('Error fetching companies:', error);
+        document.getElementById('company-list').innerHTML = '<li>Error loading companies</li>';
+      }
+    }
+
+    // Fetch Individual Company Data
+    async function fetchCompanyData(companyName) {
+      try {
+        const response = await fetch(`http://localhost:8080/api/companies/data/${encodeURIComponent(companyName)}`);
+        if (!response.ok) throw new Error('Failed to fetch company data');
+        const data = await response.json();
+        const tbody = document.querySelector('#company-table tbody');
+        tbody.innerHTML = '';
+
+        if (data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="14">No data found</td></tr>';
+        } else {
+          data.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${row.date || ''}</td>
+              <td>${row.series || ''}</td>
+              <td>${row.open || ''}</td>
+              <td>${row.high || ''}</td>
+              <td>${row.low || ''}</td>
+              <td>${row.prevClose || ''}</td>
+              <td>${row.ltp || ''}</td>
+              <td>${row.close || ''}</td>
+              <td>${row.vwap || ''}</td>
+              <td>${row.fiftyTwoWeekHigh || ''}</td>
+              <td>${row.fiftyTwoWeekLow || ''}</td>
+              <td>${row.volume || ''}</td>
+              <td>${row.value || ''}</td>
+              <td>${row.noOfTrades || ''}</td>`;
+            tbody.appendChild(tr);
+          });
+        }
+
+        document.getElementById('company-name').textContent = companyName;
+        document.getElementById('companies-list-box').style.display = 'none';
+        document.getElementById('company-data-box').style.display = 'block';
+      } catch (error) {
+        console.error('Error fetching company data:', error);
+      }
+    }
+  </script>
+</body>
+</html>

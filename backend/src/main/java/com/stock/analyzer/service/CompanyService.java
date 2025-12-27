@@ -9,12 +9,11 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class CompanyService {
+
     private final CompanyRepository repository = new CompanyRepository();
 
     public List<CompanyDTO> getAllCompanies() {
-        return repository.findAll().stream()
-                .map(c -> new CompanyDTO(c.getId(), c.getCompanyName()))
-                .collect(Collectors.toList());
+        return repository.findAll().stream().map(c -> new CompanyDTO(c.getId(), c.getCompanyName())).collect(Collectors.toList());
     }
 
     public CompanyDTO getCompanyById(int id) {
@@ -22,7 +21,7 @@ public class CompanyService {
         return c != null ? new CompanyDTO(c.getId(), c.getCompanyName()) : null;
     }
 
-    public List<CompanyData> getCompanyData(String company){
+    public List<CompanyData> getCompanyData(String company) {
         return repository.findCompanyData(company);
     }
 }
